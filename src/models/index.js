@@ -11,6 +11,7 @@ import definePayrollReportModel from './payroll-report.model.js';
 import defineSalarySlipModel from './salary-slip.model.js';
 import defineSalaryComponentModel from './salary-component.model.js';
 import defineEmployeeSalaryStructureModel from './employee-salary-structure.model.js';
+import defineMessageModel from './message.model.js';
 
 defineEmployeeModel(sequelize);
 definePermissionModel(sequelize);
@@ -24,8 +25,9 @@ definePayrollReportModel(sequelize);
 defineSalarySlipModel(sequelize);
 defineSalaryComponentModel(sequelize);
 defineEmployeeSalaryStructureModel(sequelize);
+defineMessageModel(sequelize); 
 
-const { Employee, Permission, Task, LeaveType, LeaveRequest, Attendance, PayrollReport, SalarySlip, SalaryComponent, EmployeeSalaryStructure  } = sequelize.models;
+const { Employee, Permission, Task, LeaveType, LeaveRequest, Attendance, PayrollReport, SalarySlip, SalaryComponent, EmployeeSalaryStructure, Message  } = sequelize.models;
 
 Employee.belongsToMany(Permission, { through: 'employee_permissions' });
 Permission.belongsToMany(Employee, { through: 'employee_permissions' });
@@ -67,7 +69,11 @@ EmployeeSalaryStructure.belongsTo(Employee, { foreignKey: 'employee_id' });
 SalaryComponent.hasMany(EmployeeSalaryStructure, { foreignKey: 'component_id' });
 EmployeeSalaryStructure.belongsTo(SalaryComponent, { as: 'component', foreignKey: 'component_id' });
 
-// EmployeeSalaryStructure.belongsTo(SalaryComponent, { as: 'percentageOfComponent', foreignKey: 'percentage_of_component_id' });
+Employee.hasMany(Message, { as: 'SentMessages', foreignKey: 'sender_id' });
+Employee.hasMany(Message, { as: 'ReceivedMessages', foreignKey: 'receiver_id' });
+
+Message.belongsTo(Employee, { as: 'Sender', foreignKey: 'sender_id' });
+Message.belongsTo(Employee, { as: 'Receiver', foreignKey: 'receiver_id' });
 
 console.log('Models and Associations defined');
 

@@ -10,7 +10,9 @@ const Employee = sequelize.models.Employee;
 
 export const createEmployee = async (req, res) => {
   try {
-    const { name, email, phone, address, joined_at, current_salary } = req.body;
+    const { name, email, phone, address, joined_at,
+     // current_salary 
+   } = req.body;
 
     if (!name || !email) {
       return res.status(400).json({ message: "Name and email are required." });
@@ -38,7 +40,7 @@ export const createEmployee = async (req, res) => {
       phone,
       address,
       joined_at,
-      current_salary,
+      // current_salary,
       password: null,
       is_active: false,
       picture: req.file?.path || null,
@@ -81,7 +83,7 @@ export const getEmployees = async (req, res) => {
         { email: { [Op.like]: `%${search}%` } },
          { phone: { [Op.like]: `%${search}%` } },
           { address: { [Op.like]: `%${search}%` } },
-           { current_salary: { [Op.like]: `%${search}%` } },
+           // { current_salary: { [Op.like]: `%${search}%` } },
       ];
     }
     
@@ -96,7 +98,7 @@ export const getEmployees = async (req, res) => {
         "joined_at",
         "is_master",
         "address",
-        "current_salary",
+        // "current_salary",
         "last_login",
         "createdAt",
         "updatedAt",
@@ -163,7 +165,7 @@ export const getEmployeeById = async (req, res) => {
         "joined_at",
         "is_master",
         "address",
-        "current_salary",
+        // "current_salary",
         "last_login",
         "createdAt",
         "updatedAt",

@@ -5,8 +5,6 @@ const { Attendance } = models;
 const getCurrentDate = () => new Date().toISOString().split('T')[0];
 
 
-
-
 export const getTodaysAttendance = async (req, res) => {
     const { userId } = req.user;
     const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD

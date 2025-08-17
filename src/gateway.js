@@ -6,6 +6,10 @@ import { fileURLToPath } from 'url';
 import path from 'path';
 import cookieParser from 'cookie-parser';
 
+import { createServer } from 'http';
+import { Server } from 'socket.io';
+import { handleSocketConnections } from './socket/SocketHandler.js';
+
 import authRoutes from './routes/AuthRoutes.js';
 import employeeRoutes from './routes/EmployeeRoutes.js';
 import taskRoutes from './routes/TaskRoutes.js';
@@ -19,10 +23,24 @@ import rulesRoutes from './routes/RulesRoutes.js';
 import attendanceRoutes from './routes/AttendanceRoutes.js';
 import payrollRoutes from './routes/PayrollRoutes.js';
 import salaryRoutes from './routes/SalaryRoutes.js';
+import chatRoutes from './routes/ChatRoutes.js';
+
 
 dotenv.config();
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT;
+const httpServer = createServer(app);
+
+
+const io = new Server(httpServer, {
+    cors: {
+        origin: "http://localhost:5173", 
+        methods: ["GET", "POST"]
+    }
+});
+
+handleSocketConnections(io);
+
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -51,6 +69,8 @@ app.use('/api/v1/rules', rulesRoutes);
 app.use('/api/v1/attendance', attendanceRoutes);
 app.use('/api/v1/payroll', payrollRoutes);
 app.use('/api/v1/salary', salaryRoutes);
+app.use('/api/v1/chat', chatRoutes);
+
 
 app.get('/', (req, res) => {
   res.send('Running...');
@@ -62,10 +82,10 @@ const startServer = async () => {
     console.log('db success');
     
 
-    // await sequelize.sync({ alter: true });
-    // console.log('sync success');
+      // await sequelize.sync({ alter: true });
+      // console.log('sync success');
 
-    app.listen(PORT, () => {
+    httpServer.listen(PORT, () => {
       console.log(`bluetooth connected on ${PORT}`);
     });
   } catch (error) {

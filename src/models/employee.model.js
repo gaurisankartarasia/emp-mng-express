@@ -28,9 +28,6 @@ export default (sequelize) => {
     address: {
       type: DataTypes.TEXT
     },
-    current_salary: {
-        type: DataTypes.DECIMAL(10, 2)
-    },
     is_master: {
       type: DataTypes.BOOLEAN,
       defaultValue: false

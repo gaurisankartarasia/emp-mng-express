@@ -7,10 +7,15 @@ export default (sequelize) => {
     component_id: { type: DataTypes.INTEGER, allowNull: false },
     calculation_type: { type: DataTypes.ENUM('Flat', 'Percentage'), allowNull: false },
     value: { type: DataTypes.DECIMAL(10, 2), allowNull: false },
-    // Remove the old 'percentage_of_component_id' and add the new 'dependencies'
+    //   is_days: {
+    //   type: DataTypes.BOOLEAN,
+    //   allowNull: false,
+    //   defaultValue: true
+    // },
     dependencies: {
       type: DataTypes.JSON,
       allowNull: true
-    }
+    },
+    
   }, { tableName: 'employee_salary_structures', createdAt: 'created_at', updatedAt: 'updated_at' });
 };

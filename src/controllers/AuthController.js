@@ -156,6 +156,9 @@ export const getCurrentUser = async (req, res) => {
     if (!employee) {
       return res.status(404).json({ message: 'User not found.' });
     }
+      if(employee.is_active === false ){
+      return res.status(400).json({message:"Account inactive"})
+    }
 
     let permissions = [];
     if (!employee.is_master) {
