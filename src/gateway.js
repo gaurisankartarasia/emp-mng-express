@@ -82,8 +82,8 @@ const startServer = async () => {
     console.log('db success');
     
 
-      // await sequelize.sync({ alter: true });
-      // console.log('sync success');
+      await sequelize.sync({ alter: true });
+      console.log('sync success');
 
     httpServer.listen(PORT, () => {
       console.log(`bluetooth connected on ${PORT}`);
