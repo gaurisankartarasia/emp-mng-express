@@ -6,9 +6,7 @@ import { fileURLToPath } from 'url';
 import path from 'path';
 import cookieParser from 'cookie-parser';
 
-import { createServer } from 'http';
-import { Server } from 'socket.io';
-import { handleSocketConnections } from './socket/SocketHandler.js';
+
 
 import authRoutes from './routes/AuthRoutes.js';
 import employeeRoutes from './routes/EmployeeRoutes.js';
@@ -29,24 +27,12 @@ import chatRoutes from './routes/ChatRoutes.js';
 dotenv.config();
 const app = express();
 const PORT = process.env.PORT;
-const httpServer = createServer(app);
-
-
-const io = new Server(httpServer, {
-    cors: {
-        origin: "http://localhost:5173", 
-        methods: ["GET", "POST"]
-    }
-});
-
-handleSocketConnections(io);
 
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 app.use(cors({
-    // origin: 'http://localhost:5173', 
         origin: process.env.CORS_ORIGIN, 
 
     credentials: true   
@@ -56,20 +42,20 @@ app.use(express.json());
 
 app.use(express.static(path.join(__dirname, '../public')));
 
-app.use('/api/v1/auth', authRoutes);
-app.use('/api/v1/employees', employeeRoutes);
-app.use('/api/v1/tasks', taskRoutes);
-app.use('/api/v1/increment-report', incrementRoutes);
-app.use('/api/v1/permissions', permissionRoutes);
-app.use('/api/v1/account', accountRoutes);
-app.use('/api/v1/dashboard', dashboardRoutes);
-app.use('/api/v1/policy', policyRoutes);
-app.use('/api/v1/leave', leaveRoutes);
-app.use('/api/v1/rules', rulesRoutes);
-app.use('/api/v1/attendance', attendanceRoutes);
-app.use('/api/v1/payroll', payrollRoutes);
-app.use('/api/v1/salary', salaryRoutes);
-app.use('/api/v1/chat', chatRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/employees', employeeRoutes);
+app.use('/api/tasks', taskRoutes);
+app.use('/api/increment-report', incrementRoutes);
+app.use('/api/permissions', permissionRoutes);
+app.use('/api/account', accountRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/policy', policyRoutes);
+app.use('/api/leave', leaveRoutes);
+app.use('/api/rules', rulesRoutes);
+app.use('/api/attendance', attendanceRoutes);
+app.use('/api/payroll', payrollRoutes);
+app.use('/api/salary', salaryRoutes);
+app.use('/api/chat', chatRoutes);
 
 
 app.get('/', (req, res) => {
@@ -82,10 +68,10 @@ const startServer = async () => {
     console.log('db success');
     
 
-      await sequelize.sync({ alter: true });
-      console.log('sync success');
+      // await sequelize.sync({ alter: true });
+      // console.log('sync success');
 
-    httpServer.listen(PORT, () => {
+    app.listen(PORT, () => {
       console.log(`bluetooth connected on ${PORT}`);
     });
   } catch (error) {
